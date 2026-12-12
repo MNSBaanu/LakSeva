@@ -3,7 +3,7 @@
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/translations';
 
-const stepColors = ['#C0183F', '#1E5C4B', '#A38560'];
+const stepColors = ['#C0183F', '#1E5C4B', '#7D6240'];
 
 export default function HowItWorks() {
   const { language } = useLanguage();

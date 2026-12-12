@@ -32,7 +32,7 @@ export default function Categories() {
               }}
             >
               <p style={{ fontWeight: 700, fontSize: 16, color: '#03110D' }}>{cat.label}</p>
-              <p style={{ marginTop: 6, fontSize: 13, color: '#A38560' }}>{cat.count}</p>
+              <p style={{ marginTop: 6, fontSize: 13, color: '#7D6240' }}>{cat.count}</p>
             </Link>
           ))}
         </div>
