@@ -19,7 +19,14 @@ const inputStyle = {
   outline: 'none',
 } as const;
 
+// Remount the view whenever the URL query changes so the search inputs
+// always reflect the active filters (e.g. after clicking "Providers" in the navbar).
 export default function ProvidersList() {
+  const params = useSearchParams();
+  return <ProvidersView key={params.toString()} />;
+}
+
+function ProvidersView() {
   const { language } = useLanguage();
   const t = getPageText(language).providers;
   const router = useRouter();
@@ -35,11 +42,20 @@ export default function ProvidersList() {
   const enItems = translations.en.categories.items;
   const items = translations[language].categories.items;
 
+  // Category label in the current language for a provider's English service name.
+  const serviceLabel = (service: string) => {
+    const i = enItems.findIndex((c) => c.label === service);
+    return i >= 0 ? items[i].label : service;
+  };
+
   const norm = (s: string) => s.trim().toLowerCase();
   const results = providers.filter(
     (p) =>
       (!category || p.service === category) &&
-      (!q || norm(p.name).includes(norm(q)) || norm(p.service).includes(norm(q))) &&
+      (!q ||
+        norm(p.name).includes(norm(q)) ||
+        norm(p.service).includes(norm(q)) ||
+        norm(serviceLabel(p.service)).includes(norm(q))) &&
       (!location || norm(p.location).includes(norm(location))),
   );
 
@@ -86,7 +102,7 @@ export default function ProvidersList() {
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 20 }}>
               {results.map((p) => (
-                <ProviderCard key={p.name} p={p} reviewsLabel={t.reviews} />
+                <ProviderCard key={p.name} p={p} serviceLabel={serviceLabel(p.service)} reviewsLabel={t.reviews} />
               ))}
             </div>
           )}

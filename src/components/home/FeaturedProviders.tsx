@@ -9,6 +9,12 @@ import { translations } from '@/translations';
 export default function FeaturedProviders() {
   const { language } = useLanguage();
   const t = translations[language].featuredProviders;
+  const enItems = translations.en.categories.items;
+  const items = translations[language].categories.items;
+  const serviceLabel = (service: string) => {
+    const i = enItems.findIndex((c) => c.label === service);
+    return i >= 0 ? items[i].label : service;
+  };
 
   return (
     <section style={{ backgroundColor: '#EFEFEF', padding: '72px 24px' }}>
@@ -44,7 +50,7 @@ export default function FeaturedProviders() {
                 {p.name.charAt(0)}
               </div>
               <h3 style={{ marginTop: 14, fontWeight: 700, fontSize: 16, color: '#03110D' }}>{p.name}</h3>
-              <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.service}</p>
+              <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{serviceLabel(p.service)}</p>
               <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.location}</p>
               <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 4, fontSize: 14 }}>
                 <span style={{ color: '#A38560', fontWeight: 700 }}>★</span>
