@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PageHeader from '@/components/PageHeader';
 import ProviderCard from '@/components/ProviderCard';
-import { providers } from '@/data/providers';
+import { providers, allSpellings } from '@/data/providers';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/translations';
 import { getPageText } from '@/translations/pages';
@@ -68,10 +68,10 @@ function ProvidersView({ q, location, category }: Filters) {
     (p) =>
       (!category || p.service === category) &&
       (!q ||
-        norm(p.name).includes(norm(q)) ||
+        allSpellings(p.name).some((n) => norm(n).includes(norm(q))) ||
         norm(p.service).includes(norm(q)) ||
         norm(serviceLabel(p.service)).includes(norm(q))) &&
-      (!location || norm(p.location).includes(norm(location))),
+      (!location || allSpellings(p.location).some((l) => norm(l).includes(norm(location)))),
   );
 
   const go = (next: { q?: string; location?: string; category?: string }) => {
@@ -95,9 +95,10 @@ function ProvidersView({ q, location, category }: Filters) {
             }}
             style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 32 }}
           >
-            <input style={{ ...inputStyle, flex: '1 1 220px', minWidth: 0 }} value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder={t.searchPlaceholder} />
-            <input style={{ ...inputStyle, flex: '1 1 160px', minWidth: 0 }} value={locationInput} onChange={(e) => setLocationInput(e.target.value)} placeholder={t.locationPlaceholder} />
+            <input style={{ ...inputStyle, flex: '1 1 220px', minWidth: 0 }} value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} />
+            <input style={{ ...inputStyle, flex: '1 1 160px', minWidth: 0 }} value={locationInput} onChange={(e) => setLocationInput(e.target.value)} placeholder={t.locationPlaceholder} aria-label={t.locationPlaceholder} />
             <select
+              aria-label={t.categoryLabel}
               style={inputStyle}
               value={category}
               onChange={(e) => go({ q: qInput, location: locationInput, category: e.target.value })}
@@ -117,7 +118,7 @@ function ProvidersView({ q, location, category }: Filters) {
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 20 }}>
               {results.map((p) => (
-                <ProviderCard key={p.name} p={p} serviceLabel={serviceLabel(p.service)} reviewsLabel={t.reviews} />
+                <ProviderCard key={p.name.en} p={p} language={language} serviceLabel={serviceLabel(p.service)} reviewsLabel={t.reviews} />
               ))}
             </div>
           )}

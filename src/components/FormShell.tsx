@@ -25,6 +25,7 @@ export default function FormShell({
   error,
   success,
   submitLabel,
+  submitDisabled,
   children,
   footer,
 }: {
@@ -32,6 +33,7 @@ export default function FormShell({
   error?: string;
   success?: string;
   submitLabel: string;
+  submitDisabled?: boolean;
   children: ReactNode;
   footer?: ReactNode;
 }) {
@@ -45,7 +47,7 @@ export default function FormShell({
         {children}
         {error && <p role="alert" style={{ color: '#C0183F', fontSize: 13, marginBottom: 12 }}>{error}</p>}
         {success && <p role="status" style={{ color: '#1E5C4B', fontSize: 13, marginBottom: 12 }}>{success}</p>}
-        <button type="submit" style={{ width: '100%', backgroundColor: '#C0183F', color: '#fff', padding: '12px 0', borderRadius: 10, border: 'none', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+        <button type="submit" disabled={submitDisabled} style={{ opacity: submitDisabled ? 0.7 : 1, width: '100%', backgroundColor: '#C0183F', color: '#fff', padding: '12px 0', borderRadius: 10, border: 'none', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
           {submitLabel}
         </button>
         {footer && <p style={{ marginTop: 16, textAlign: 'center', fontSize: 13, color: '#5a5a5a' }}>{footer}</p>}

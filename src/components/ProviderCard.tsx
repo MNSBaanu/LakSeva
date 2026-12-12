@@ -1,14 +1,18 @@
 import type { Provider } from '@/data/providers';
+import type { Language } from '@/context/LanguageContext';
 
 export default function ProviderCard({
   p,
+  language,
   serviceLabel,
   reviewsLabel,
 }: {
   p: Provider;
+  language: Language;
   serviceLabel?: string;
   reviewsLabel: string;
 }) {
+  const name = p.name[language];
   return (
     <div style={{ backgroundColor: '#fff', borderRadius: 14, padding: '24px 20px', border: '1px solid #E0E0E0' }}>
       <div
@@ -25,11 +29,11 @@ export default function ProviderCard({
           justifyContent: 'center',
         }}
       >
-        {p.name.charAt(0)}
+        {name.charAt(0)}
       </div>
-      <h3 style={{ marginTop: 14, fontWeight: 700, fontSize: 16, color: '#03110D' }}>{p.name}</h3>
+      <h2 style={{ marginTop: 14, fontWeight: 700, fontSize: 16, color: '#03110D' }}>{name}</h2>
       <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{serviceLabel ?? p.service}</p>
-      <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.location}</p>
+      <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.location[language]}</p>
       <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 4, fontSize: 14 }}>
         <span style={{ color: '#A38560', fontWeight: 700 }}>★</span>
         <span style={{ fontWeight: 700, color: '#03110D' }}>{p.rating}</span>

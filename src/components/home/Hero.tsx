@@ -59,6 +59,7 @@ export default function Hero() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
             style={{
               flex: '1 1 220px',
               minWidth: 0,
@@ -76,6 +77,7 @@ export default function Hero() {
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder={t.locationPlaceholder}
+            aria-label={t.locationPlaceholder}
             style={{
               flex: '1 1 140px',
               minWidth: 0,

@@ -12,6 +12,7 @@ export const pageTranslations = {
       searchBtn: 'Search',
       noResults: 'No providers matched your search. Try a different service or location.',
       reviews: 'reviews',
+      categoryLabel: 'Category',
     },
     about: {
       title: 'About ලක් Seva',
@@ -28,8 +29,10 @@ export const pageTranslations = {
       email: 'Email address',
       message: 'Message',
       send: 'Send message',
-      thanks: 'Thank you! Your message has been noted. We will get back to you soon.',
+      thanks: 'Thank you! Your message has been sent. We will get back to you soon.',
       required: 'Please fill in all fields.',
+      failed: 'Sorry, your message could not be sent. Please try again later.',
+      sending: 'Sending…',
     },
     privacy: {
       title: 'Privacy Policy',
@@ -78,6 +81,7 @@ export const pageTranslations = {
       searchBtn: 'සොයන්න',
       noResults: 'ඔබේ සෙවීමට ගැළපෙන සේවා සපයන්නන් නොමැත. වෙනත් සේවාවක් හෝ ස්ථානයක් උත්සාහ කරන්න.',
       reviews: 'සමාලෝචන',
+      categoryLabel: 'කාණ්ඩය',
     },
     about: {
       title: 'ලක් Seva ගැන',
@@ -94,8 +98,10 @@ export const pageTranslations = {
       email: 'ඊමේල් ලිපිනය',
       message: 'පණිවිඩය',
       send: 'පණිවිඩය යවන්න',
-      thanks: 'ස්තූතියි! ඔබේ පණිවිඩය සටහන් කරගත්තා. ඉක්මනින් ඔබ හා සම්බන්ධ වෙමු.',
+      thanks: 'ස්තූතියි! ඔබේ පණිවිඩය යවන ලදී. ඉක්මනින් ඔබ හා සම්බන්ධ වෙමු.',
       required: 'කරුණාකර සියලු ක්ෂේත්‍ර පුරවන්න.',
+      failed: 'කණගාටුයි, ඔබේ පණිවිඩය යැවීමට නොහැකි විය. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
+      sending: 'යවමින්…',
     },
     privacy: {
       title: 'රහස්‍යතා ප්‍රතිපත්තිය',
@@ -144,6 +150,7 @@ export const pageTranslations = {
       searchBtn: 'தேடு',
       noResults: 'உங்கள் தேடலுக்கு பொருந்தும் வழங்குநர்கள் இல்லை. வேறு சேவை அல்லது இடத்தை முயற்சிக்கவும்.',
       reviews: 'மதிப்புரைகள்',
+      categoryLabel: 'வகை',
     },
     about: {
       title: 'லக் Seva பற்றி',
@@ -160,8 +167,10 @@ export const pageTranslations = {
       email: 'மின்னஞ்சல் முகவரி',
       message: 'செய்தி',
       send: 'செய்தி அனுப்பு',
-      thanks: 'நன்றி! உங்கள் செய்தி பதிவு செய்யப்பட்டது. விரைவில் தொடர்பு கொள்கிறோம்.',
+      thanks: 'நன்றி! உங்கள் செய்தி அனுப்பப்பட்டது. விரைவில் தொடர்பு கொள்கிறோம்.',
       required: 'அனைத்து புலங்களையும் நிரப்பவும்.',
+      failed: 'மன்னிக்கவும், உங்கள் செய்தியை அனுப்ப முடியவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.',
+      sending: 'அனுப்புகிறது…',
     },
     privacy: {
       title: 'தனியுரிமை கொள்கை',
