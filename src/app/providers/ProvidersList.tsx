@@ -80,8 +80,8 @@ function ProvidersView() {
             }}
             style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 32 }}
           >
-            <input style={{ ...inputStyle, flex: 1, minWidth: 200 }} value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder={t.searchPlaceholder} />
-            <input style={{ ...inputStyle, width: 180 }} value={locationInput} onChange={(e) => setLocationInput(e.target.value)} placeholder={t.locationPlaceholder} />
+            <input style={{ ...inputStyle, flex: '1 1 220px', minWidth: 0 }} value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder={t.searchPlaceholder} />
+            <input style={{ ...inputStyle, flex: '1 1 160px', minWidth: 0 }} value={locationInput} onChange={(e) => setLocationInput(e.target.value)} placeholder={t.locationPlaceholder} />
             <select
               style={inputStyle}
               value={category}

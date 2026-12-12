@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer style={{ backgroundColor: '#EFEFEF', borderTop: '1px solid #DCDCDC' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '56px 24px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 40 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr_1fr]" style={{ gap: 40 }}>
           <div>
             <span style={{ fontSize: 24, fontWeight: 800 }}>
               <span style={{ color: '#C0183F' }}>ලක්</span>

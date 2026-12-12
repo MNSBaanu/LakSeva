@@ -13,11 +13,11 @@ export default function HowItWorks() {
     <section style={{ backgroundColor: '#F5F5F5', padding: '72px 24px' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
-          <h2 style={{ fontSize: 36, fontWeight: 700, color: '#03110D', margin: 0 }}>{t.heading}</h2>
+          <h2 style={{ fontSize: 'clamp(28px, 6vw, 36px)', fontWeight: 700, color: '#03110D', margin: 0 }}>{t.heading}</h2>
           <p style={{ marginTop: 8, fontSize: 15, color: '#5a5a5a' }}>{t.subtext}</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 40 }}>
+        <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 40 }}>
           {t.steps.map((s, i) => (
             <div key={s.step} style={{ textAlign: 'center', padding: '0 16px' }}>
               <div style={{

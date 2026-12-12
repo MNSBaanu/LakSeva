@@ -11,13 +11,13 @@ export default function CallToAction() {
   return (
     <section style={{ backgroundColor: '#1E5C4B', padding: '80px 24px' }}>
       <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center' }}>
-        <h2 style={{ fontSize: 40, fontWeight: 800, color: '#fff', margin: 0 }}>
+        <h2 style={{ fontSize: 'clamp(30px, 7vw, 40px)', fontWeight: 800, color: '#fff', margin: 0 }}>
           {t.heading}
         </h2>
         <p style={{ marginTop: 16, fontSize: 16, color: '#A8D5C2', lineHeight: 1.75 }}>
           {t.subtext}
         </p>
-        <div style={{ marginTop: 36, display: 'flex', justifyContent: 'center', gap: 16 }}>
+        <div style={{ marginTop: 36, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16 }}>
           <Link
             href="/register"
             style={{
