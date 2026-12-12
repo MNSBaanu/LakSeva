@@ -20,14 +20,14 @@ export default function FeaturedProviders() {
     <section style={{ backgroundColor: '#EFEFEF', padding: '72px 24px' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
-          <h2 style={{ fontSize: 36, fontWeight: 700, color: '#03110D', margin: 0 }}>{t.heading}</h2>
+          <h2 style={{ fontSize: 'clamp(28px, 6vw, 36px)', fontWeight: 700, color: '#03110D', margin: 0 }}>{t.heading}</h2>
           <p style={{ marginTop: 8, fontSize: 15, color: '#5a5a5a' }}>{t.subtext}</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 20 }}>
           {providers.map((p) => (
             <div
-              key={p.name}
+              key={p.name.en}
               style={{
                 backgroundColor: '#fff',
                 borderRadius: 14,
@@ -47,18 +47,18 @@ export default function FeaturedProviders() {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-                {p.name.charAt(0)}
+                {p.name[language].charAt(0)}
               </div>
-              <h3 style={{ marginTop: 14, fontWeight: 700, fontSize: 16, color: '#03110D' }}>{p.name}</h3>
+              <h3 style={{ marginTop: 14, fontWeight: 700, fontSize: 16, color: '#03110D' }}>{p.name[language]}</h3>
               <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{serviceLabel(p.service)}</p>
-              <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.location}</p>
+              <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.location[language]}</p>
               <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 4, fontSize: 14 }}>
                 <span style={{ color: '#A38560', fontWeight: 700 }}>★</span>
                 <span style={{ fontWeight: 700, color: '#03110D' }}>{p.rating}</span>
                 <span style={{ fontSize: 12, color: '#5a5a5a' }}>({p.reviews} {t.reviews})</span>
               </div>
               <Link
-                href={`/providers?q=${encodeURIComponent(p.name)}`}
+                href={`/providers?q=${encodeURIComponent(p.name.en)}`}
                 style={{
                 display: 'block',
                 textAlign: 'center',

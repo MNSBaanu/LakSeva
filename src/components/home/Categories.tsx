@@ -12,11 +12,11 @@ export default function Categories() {
     <section style={{ backgroundColor: '#EFEFEF', padding: '72px 24px' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
-          <h2 style={{ fontSize: 36, fontWeight: 700, color: '#03110D', margin: 0 }}>{t.heading}</h2>
+          <h2 style={{ fontSize: 'clamp(28px, 6vw, 36px)', fontWeight: 700, color: '#03110D', margin: 0 }}>{t.heading}</h2>
           <p style={{ marginTop: 8, fontSize: 15, color: '#5a5a5a' }}>{t.subtext}</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 20 }}>
           {t.items.map((cat, i) => (
             <Link
               key={cat.label}
@@ -32,7 +32,7 @@ export default function Categories() {
               }}
             >
               <p style={{ fontWeight: 700, fontSize: 16, color: '#03110D' }}>{cat.label}</p>
-              <p style={{ marginTop: 6, fontSize: 13, color: '#A38560' }}>{cat.count}</p>
+              <p style={{ marginTop: 6, fontSize: 13, color: '#7D6240' }}>{cat.count}</p>
             </Link>
           ))}
         </div>

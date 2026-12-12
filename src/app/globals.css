@@ -3,7 +3,8 @@
 @theme {
   --color-primary: #C0183F;
   --color-secondary: #1E5C4B;
-  --color-accent: #A38560;
+  --color-accent: #A38560; /* decorative only: fails AA contrast as text */
+  --color-accent-text: #7D6240; /* accent for text: 5.7:1 on white */
   --color-background: #F5F5F5;
   --color-surface: #EFEFEF;
   --color-text: #03110D;

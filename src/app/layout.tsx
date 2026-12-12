@@ -4,6 +4,7 @@ import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -17,9 +18,25 @@ const manrope = Manrope({
   variable: '--font-manrope',
 });
 
+const description = 'Find and book trusted local service providers across Sri Lanka.';
+
 export const metadata: Metadata = {
-  title: "ලක් Seva - Sri Lanka's Local Service Marketplace",
-  description: 'Find and book trusted local service providers across Sri Lanka.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} - Sri Lanka's Local Service Marketplace`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'en_LK',
+    url: '/',
+    title: `${SITE_NAME} - Sri Lanka's Local Service Marketplace`,
+    description,
+  },
+  twitter: { card: 'summary' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

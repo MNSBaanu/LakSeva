@@ -22,7 +22,7 @@ export default function Hero() {
   };
 
   return (
-    <section style={{ backgroundColor: '#F5F5F5', padding: '88px 24px' }}>
+    <section style={{ backgroundColor: '#F5F5F5', padding: 'clamp(48px, 10vw, 88px) 24px' }}>
       <div style={{ maxWidth: 800, margin: '0 auto', textAlign: 'center' }}>
         <span style={{
           display: 'inline-block',
@@ -38,7 +38,7 @@ export default function Hero() {
           {t.badge}
         </span>
 
-        <h1 style={{ fontSize: 58, fontWeight: 800, color: '#03110D', lineHeight: 1.15, margin: 0 }}>
+        <h1 style={{ fontSize: 'clamp(36px, 9vw, 58px)', fontWeight: 800, color: '#03110D', lineHeight: 1.15, margin: 0 }}>
           {t.heading1}{' '}
           <span style={{ color: '#C0183F' }}>{t.heading2}</span>
         </h1>
@@ -52,15 +52,17 @@ export default function Hero() {
             e.preventDefault();
             search();
           }}
-          style={{ marginTop: 36, display: 'flex', gap: 12, maxWidth: 680, margin: '36px auto 0' }}
+          style={{ marginTop: 36, display: 'flex', flexWrap: 'wrap', gap: 12, maxWidth: 680, margin: '36px auto 0' }}
         >
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
             style={{
-              flex: 1,
+              flex: '1 1 220px',
+              minWidth: 0,
               padding: '14px 20px',
               borderRadius: 10,
               border: '1px solid #D0D0D0',
@@ -75,8 +77,10 @@ export default function Hero() {
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder={t.locationPlaceholder}
+            aria-label={t.locationPlaceholder}
             style={{
-              width: 160,
+              flex: '1 1 140px',
+              minWidth: 0,
               padding: '14px 20px',
               borderRadius: 10,
               border: '1px solid #D0D0D0',
@@ -96,6 +100,7 @@ export default function Hero() {
             fontWeight: 600,
             cursor: 'pointer',
             whiteSpace: 'nowrap',
+            flex: '1 0 auto',
           }}>
             {t.searchBtn}
           </button>

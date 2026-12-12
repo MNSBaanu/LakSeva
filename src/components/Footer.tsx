@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer style={{ backgroundColor: '#EFEFEF', borderTop: '1px solid #DCDCDC' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '56px 24px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 40 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr_1fr]" style={{ gap: 40 }}>
           <div>
             <span style={{ fontSize: 24, fontWeight: 800 }}>
               <span style={{ color: '#C0183F' }}>ලක්</span>
@@ -23,19 +23,19 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 style={{ fontSize: 14, fontWeight: 700, color: '#03110D', marginBottom: 16 }}>{t.platform}</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <h2 style={{ fontSize: 14, fontWeight: 700, color: '#03110D', marginBottom: 16 }}>{t.platform}</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {t.platformLinks.map(({ label, href }) => (
-                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none' }}>{label}</Link>
+                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none', padding: '6px 0' }}>{label}</Link>
               ))}
             </div>
           </div>
 
           <div>
-            <h4 style={{ fontSize: 14, fontWeight: 700, color: '#03110D', marginBottom: 16 }}>{t.company}</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <h2 style={{ fontSize: 14, fontWeight: 700, color: '#03110D', marginBottom: 16 }}>{t.company}</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {t.companyLinks.map(({ label, href }) => (
-                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none' }}>{label}</Link>
+                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none', padding: '6px 0' }}>{label}</Link>
               ))}
             </div>
           </div>

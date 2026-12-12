@@ -27,7 +27,7 @@ export default function RegisterPage() {
           else if (val('password').length < 8) setStatus('short');
           else setStatus('soon');
         }}
-        footer={<>{t.haveAccount} <Link href="/login" style={{ color: '#C0183F', fontWeight: 600 }}>{t.logIn}</Link></>}
+        footer={<>{t.haveAccount} <Link href="/login" style={{ color: '#C0183F', fontWeight: 600, display: 'inline-block', padding: '4px 2px' }}>{t.logIn}</Link></>}
       >
         <Field label={t.name}><input name="name" autoComplete="name" style={fieldStyle} /></Field>
         <Field label={t.email}><input name="email" type="email" autoComplete="email" style={fieldStyle} /></Field>

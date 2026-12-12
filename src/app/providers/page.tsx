@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
-import ProvidersList from './ProvidersList';
+import ProvidersList, { ProvidersFallback } from './ProvidersList';
 
 export default function ProvidersPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ProvidersFallback />}>
       <ProvidersList />
     </Suspense>
   );

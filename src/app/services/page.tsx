@@ -24,7 +24,7 @@ export default function ServicesPage() {
               style={{ backgroundColor: '#fff', borderRadius: 14, padding: '28px 24px', border: '1px solid #E0E0E0', textDecoration: 'none', display: 'block' }}
             >
               <p style={{ fontWeight: 700, fontSize: 16, color: '#03110D' }}>{cat.label}</p>
-              <p style={{ marginTop: 6, fontSize: 13, color: '#A38560' }}>{cat.count}</p>
+              <p style={{ marginTop: 6, fontSize: 13, color: '#7D6240' }}>{cat.count}</p>
               <p style={{ marginTop: 14, fontSize: 13, fontWeight: 600, color: '#C0183F' }}>{t.viewProviders} →</p>
             </Link>
           ))}
