@@ -25,7 +25,7 @@ export default function LoginPage() {
           const ok = ['email', 'password'].every((k) => String(d.get(k) ?? '').trim());
           setStatus(ok ? 'soon' : 'error');
         }}
-        footer={<>{t.noAccount} <Link href="/register" style={{ color: '#C0183F', fontWeight: 600 }}>{t.signUp}</Link></>}
+        footer={<>{t.noAccount} <Link href="/register" style={{ color: '#C0183F', fontWeight: 600, display: 'inline-block', padding: '4px 2px' }}>{t.signUp}</Link></>}
       >
         <Field label={t.email}><input name="email" type="email" autoComplete="email" style={fieldStyle} /></Field>
         <Field label={t.password}><input name="password" type="password" autoComplete="current-password" style={fieldStyle} /></Field>

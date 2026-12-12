@@ -24,18 +24,18 @@ export default function Footer() {
 
           <div>
             <h4 style={{ fontSize: 14, fontWeight: 700, color: '#03110D', marginBottom: 16 }}>{t.platform}</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {t.platformLinks.map(({ label, href }) => (
-                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none' }}>{label}</Link>
+                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none', padding: '6px 0' }}>{label}</Link>
               ))}
             </div>
           </div>
 
           <div>
             <h4 style={{ fontSize: 14, fontWeight: 700, color: '#03110D', marginBottom: 16 }}>{t.company}</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {t.companyLinks.map(({ label, href }) => (
-                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none' }}>{label}</Link>
+                <Link key={href} href={href} style={{ fontSize: 14, color: '#5a5a5a', textDecoration: 'none', padding: '6px 0' }}>{label}</Link>
               ))}
             </div>
           </div>
