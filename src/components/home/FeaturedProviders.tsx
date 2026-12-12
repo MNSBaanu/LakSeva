@@ -1,18 +1,20 @@
 'use client';
 
+import Link from 'next/link';
+import { featuredProviders as providers } from '@/data/providers';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/translations';
 
-const providers = [
-  { name: 'Kamal Perera', service: 'Electrical', location: 'Colombo', rating: 4.9, reviews: 84 },
-  { name: 'Nimal Silva', service: 'Vehicle Repair', location: 'Kandy', rating: 4.8, reviews: 61 },
-  { name: 'Sanduni Fernando', service: 'Beauty & Salon', location: 'Galle', rating: 5.0, reviews: 112 },
-  { name: 'Ruwan Jayasinghe', service: 'Photography', location: 'Colombo', rating: 4.7, reviews: 47 },
-];
 
 export default function FeaturedProviders() {
   const { language } = useLanguage();
   const t = translations[language].featuredProviders;
+  const enItems = translations.en.categories.items;
+  const items = translations[language].categories.items;
+  const serviceLabel = (service: string) => {
+    const i = enItems.findIndex((c) => c.label === service);
+    return i >= 0 ? items[i].label : service;
+  };
 
   return (
     <section style={{ backgroundColor: '#EFEFEF', padding: '72px 24px' }}>
@@ -48,14 +50,19 @@ export default function FeaturedProviders() {
                 {p.name.charAt(0)}
               </div>
               <h3 style={{ marginTop: 14, fontWeight: 700, fontSize: 16, color: '#03110D' }}>{p.name}</h3>
-              <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.service}</p>
+              <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{serviceLabel(p.service)}</p>
               <p style={{ fontSize: 13, color: '#5a5a5a', marginTop: 2 }}>{p.location}</p>
               <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 4, fontSize: 14 }}>
                 <span style={{ color: '#A38560', fontWeight: 700 }}>★</span>
                 <span style={{ fontWeight: 700, color: '#03110D' }}>{p.rating}</span>
                 <span style={{ fontSize: 12, color: '#5a5a5a' }}>({p.reviews} {t.reviews})</span>
               </div>
-              <button style={{
+              <Link
+                href={`/providers?q=${encodeURIComponent(p.name)}`}
+                style={{
+                display: 'block',
+                textAlign: 'center',
+                textDecoration: 'none',
                 marginTop: 16,
                 width: '100%',
                 padding: '10px 0',
@@ -68,7 +75,7 @@ export default function FeaturedProviders() {
                 cursor: 'pointer',
               }}>
                 {t.viewProfile}
-              </button>
+              </Link>
             </div>
           ))}
         </div>
